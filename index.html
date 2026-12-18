@@ -367,6 +367,18 @@ body.lock #topbar{--card:rgba(12,22,46,.8);--text:#e8f1ff;--line:rgba(150,190,25
 :root[data-theme="light"] ::-webkit-scrollbar-track{background:#dbe9f5}
 :root[data-theme="light"] ::-webkit-scrollbar-thumb{background:#8fb0d0}
 :root[data-theme="light"] .modal{background:rgba(10,25,45,.45)}
+
+/* === Vista librería === */
+.shelf{width:fit-content;max-width:100%;padding:6px 10px 2px;border:1px solid var(--line);border-radius:10px;background:rgba(24,14,6,.5);box-shadow:inset 0 0 28px rgba(0,0,0,.55)}
+.srow{display:flex;align-items:flex-end;gap:3px;width:max-content;min-width:100%;padding:8px 4px 12px;margin-bottom:4px;background:linear-gradient(to top,#4a2e16 0 10px,#8a5a2a 10px 12px,transparent 12px)}
+.bk{flex:none;display:flex;align-items:center;justify-content:center;width:var(--w);height:var(--h);padding:14px 0;border:0;border-radius:2px 2px 1px 1px;position:relative;overflow:hidden;cursor:pointer;backdrop-filter:none;background:linear-gradient(90deg,rgba(255,255,255,.2),transparent 25%,rgba(0,0,0,.38)),var(--c);box-shadow:1px 0 2px rgba(0,0,0,.6);filter:saturate(.45) brightness(.7);transition:transform .15s,filter .2s}
+.bk span{writing-mode:vertical-rl;max-height:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 11px/1 Georgia,serif;color:#f3e6c0;text-shadow:0 1px 1px rgba(0,0,0,.8);pointer-events:none}
+.bk::before,.bk::after{content:"";position:absolute;left:0;right:0;height:2px;background:rgba(230,200,120,.65)}
+.bk::before{top:6px}.bk::after{bottom:6px}
+.bk:hover,.bk:focus-visible{transform:translateY(-8px);filter:none;outline:none}
+.bk.got{filter:none;box-shadow:1px 0 2px rgba(0,0,0,.6),0 0 9px rgba(123,227,196,.55)}
+.bk.got::before{background:#7be3c4}
+#bktip{position:fixed;z-index:70;display:none;pointer-events:none;max-width:80vw;padding:6px 11px;border-radius:7px;transform:translateX(-50%);font:500 .85rem/1.25 Georgia,serif;color:#dff2ff;background:rgba(5,14,34,.96);border:1px solid rgba(111,214,255,.5);box-shadow:0 4px 14px rgba(0,0,0,.5)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -458,6 +470,7 @@ body.lock #topbar{--card:rgba(12,22,46,.8);--text:#e8f1ff;--line:rgba(150,190,25
 </div>
 <div class="tools">
   <div class="sw"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><input type="search" id="q" data-i18n-ph="search" data-i18n-aria="search_aria" placeholder="Buscar libro…" aria-label="Buscar libro"></div>
+  <button id="view" data-tip="Ver como librería" aria-label="Ver como librería"><svg class="ic ic-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><path d="M16 20L19.5 6.5l2 .6L18 20.6z"/></svg><svg class="ic ic-b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
   <button id="hide" data-tip="Ocultar los que tengo" aria-label="Ocultar los que tengo"><svg class="ic ic-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19c-6.4 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c6.4 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24M1 1l22 22"/></svg><svg class="ic ic-b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
   <button id="demo" data-i18n-tip="demo" data-tip="Ver animación final" aria-label="Ver animación final"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></button>
   <button id="exp" data-i18n-tip="exp" data-tip="Descargar progreso" aria-label="Descargar progreso"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>
@@ -466,17 +479,18 @@ body.lock #topbar{--card:rgba(12,22,46,.8);--text:#e8f1ff;--line:rgba(150,190,25
   <button id="reset" class="danger" data-tip="Reiniciar progreso" aria-label="Reiniciar progreso"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
 </div>
 <div id="iomsg" role="status" aria-live="polite" style="min-height:1.3em;margin:-4px 0 8px;font-size:.95rem;color:#bfe2ff;text-shadow:0 1px 3px #000"></div>
+<div id="bktip"></div>
 <div id="list"></div>
 </main>
 <script>
 /* ===== Idiomas ===== */
-var LANGS={es:"Español",en:"English",fr:"Français",de:"Deutsch",it:"Italiano",pt:"Português"};
+var LANGS={es:"Español",en:"English"};
 var I18N={
 es:{
 doc_title:"Libros de Skyrim – Checklist",title:"Libros de Skyrim",leaf:"Libros<br>de Skyrim",ihint:"Pulsa para abrir el libro",iopen:"Abrir el libro",
 sub1:"Checklist de los libros de Skyrim: marca los que ya tienes y sigue tu progreso.",
 sub2:"Se guarda en tu navegador (o en tu cuenta, si inicias sesión), y puedes descargarlo para llevarlo a otro dispositivo.",
-nota:"Algunas traducciones no son oficiales.",
+nota:"Algunas traducciones no son oficiales.",view_shelf:"Ver como librería",view_list:"Ver como lista",
 total:"Total",have:"Los tengo",left:"Faltan",search:"Buscar libro…",search_aria:"Buscar libro",
 hide_have:"Ocultar los que tengo",show_all:"Mostrar todos",demo:"Ver animación final",exp:"Descargar progreso",imp:"Cargar progreso",reset:"Reiniciar progreso",reset_ask:"¿Seguro? Pulsa otra vez",
 empty:"No hay libros que mostrar.",fx_title:"Ahora eres el verdadero Dovahkiin",fx_sub:"Has encontrado los {n} libros de Skyrim",
@@ -497,7 +511,7 @@ en:{
 doc_title:"Skyrim Books – Checklist",title:"Skyrim Books",leaf:"Books<br>of Skyrim",ihint:"Tap to open the book",iopen:"Open the book",
 sub1:"Skyrim books checklist: tick the ones you already have and track your progress.",
 sub2:"It is saved in your browser (or in your account if you sign in), and you can download it to move it to another device.",
-nota:"Some translations are unofficial. Book titles are shown in Spanish.",
+nota:"Some translations are unofficial. Titles not yet translated are shown in Spanish.",view_shelf:"View as bookshelf",view_list:"View as list",
 total:"Total",have:"Owned",left:"Missing",search:"Search book…",search_aria:"Search book",
 hide_have:"Hide the ones I have",show_all:"Show all",demo:"Watch the final animation",exp:"Download progress",imp:"Load progress",reset:"Reset progress",reset_ask:"Sure? Press again",
 empty:"No books to show.",fx_title:"Now you are the true Dovahkiin",fx_sub:"You found all {n} Skyrim books",
@@ -513,106 +527,15 @@ in_as:"Signed in as {e}",sync_ok:"Progress saved to your account",sync_busy:"Syn
 out_fail:"Couldn't save your progress to the cloud. Check your connection and try again.",not_cfg:"Sign-in isn't enabled on this page yet (Firebase configuration is missing).",
 e_cred:"Wrong email or password.",e_exists:"An account with that email already exists.",e_weak:"The password must be at least 6 characters.",e_mail:"Invalid email address.",e_net:"No connection. Please try again.",
 e_domain:"This domain isn't authorized in Firebase.",e_many:"Too many attempts. Wait a moment.",e_gen:"Something went wrong. Please try again.",e_off:"This sign-in method isn't enabled in Firebase."
-},
-fr:{
-doc_title:"Livres de Skyrim – Checklist",title:"Livres de Skyrim",leaf:"Livres<br>de Skyrim",ihint:"Appuyez pour ouvrir le livre",iopen:"Ouvrir le livre",
-sub1:"Checklist des livres de Skyrim : cochez ceux que vous avez et suivez votre progression.",
-sub2:"Elle est enregistrée dans votre navigateur (ou dans votre compte si vous vous connectez), et vous pouvez la télécharger pour la transférer sur un autre appareil.",
-nota:"Certaines traductions ne sont pas officielles. Les titres des livres sont affichés en espagnol.",
-total:"Total",have:"Je les ai",left:"Manquants",search:"Rechercher un livre…",search_aria:"Rechercher un livre",
-hide_have:"Masquer ceux que j'ai",show_all:"Tout afficher",demo:"Voir l'animation finale",exp:"Télécharger la progression",imp:"Charger la progression",reset:"Réinitialiser la progression",reset_ask:"Sûr ? Appuyez à nouveau",
-empty:"Aucun livre à afficher.",fx_title:"Vous êtes maintenant le véritable Dovahkiin",fx_sub:"Vous avez trouvé les {n} livres de Skyrim",
-cat_done:"Catégorie terminée",skill_short:"Compétence",skill_books:"Livres de compétence",
-io_exp:"Progression téléchargée : {a} livres sur {b}.",io_read:"Impossible de lire le fichier.",io_bad:"Fichier non valide. Utilisez un fichier téléchargé avec « Télécharger la progression ».",
-io_conf:"Votre progression actuelle ({a} livres) sera remplacée par celle du fichier ({b} livres). Continuer ?",io_ok:"Progression chargée : {a} livres sur {b}",io_skip:" ({s} non reconnus, ignorés).",
-lang:"Langue",theme_light:"Passer en mode clair",theme_dark:"Passer en mode sombre",install:"Installer l'application",account:"Compte",
-ins_title:"Installer l'application",ins_ios:"Sur iPhone ou iPad : touchez le bouton Partager, puis « Sur l'écran d'accueil ».",ins_gen:"Ouvrez le menu du navigateur et choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",ins_done:"Application installée.",close:"Fermer",
-acc_title:"Votre compte",prof:"Profil",name:"Nom",name_ph:"Votre nom",photo:"Changer la photo",photo_rm:"Retirer la photo",prof_save:"Enregistrer le profil",saved:"Profil enregistré.",photo_bad:"Impossible d'utiliser cette image.",
-login_h:"Enregistrez votre progression dans votre compte",login_p:"Connectez-vous pour sauvegarder votre progression dans le cloud et la retrouver sur tous vos appareils.",google:"Continuer avec Google",or:"ou",email:"Adresse e-mail",pass:"Mot de passe",
-signin:"Se connecter",signup:"Créer un compte",forgot:"Mot de passe oublié ?",reset_sent:"Nous vous avons envoyé un e-mail pour réinitialiser votre mot de passe.",need_email:"Saisissez votre adresse e-mail.",need_pass:"Saisissez votre mot de passe.",
-in_as:"Connecté avec {e}",sync_ok:"Progression enregistrée dans votre compte",sync_busy:"Synchronisation…",sync_err:"Synchronisation impossible. Nouvelle tentative à venir.",signout:"Se déconnecter",out_ok:"Déconnecté.",
-out_fail:"Impossible d'enregistrer votre progression dans le cloud. Vérifiez votre connexion et réessayez.",not_cfg:"La connexion n'est pas encore activée sur cette page (configuration Firebase manquante).",
-e_cred:"E-mail ou mot de passe incorrect.",e_exists:"Un compte existe déjà avec cette adresse.",e_weak:"Le mot de passe doit contenir au moins 6 caractères.",e_mail:"Adresse e-mail non valide.",e_net:"Pas de connexion. Réessayez.",
-e_domain:"Ce domaine n'est pas autorisé dans Firebase.",e_many:"Trop de tentatives. Patientez un instant.",e_gen:"Une erreur est survenue. Réessayez.",e_off:"Cette méthode de connexion n'est pas activée dans Firebase."
-},
-de:{
-doc_title:"Skyrim-Bücher – Checkliste",title:"Skyrim-Bücher",leaf:"Bücher<br>aus Skyrim",ihint:"Tippen, um das Buch zu öffnen",iopen:"Buch öffnen",
-sub1:"Checkliste der Skyrim-Bücher: Hake ab, was du schon hast, und verfolge deinen Fortschritt.",
-sub2:"Wird in deinem Browser gespeichert (oder in deinem Konto, wenn du dich anmeldest) und lässt sich herunterladen, um ihn auf ein anderes Gerät zu übertragen.",
-nota:"Einige Übersetzungen sind inoffiziell. Die Buchtitel werden auf Spanisch angezeigt.",
-total:"Gesamt",have:"Habe ich",left:"Fehlen",search:"Buch suchen…",search_aria:"Buch suchen",
-hide_have:"Vorhandene ausblenden",show_all:"Alle anzeigen",demo:"Abschlussanimation ansehen",exp:"Fortschritt herunterladen",imp:"Fortschritt laden",reset:"Fortschritt zurücksetzen",reset_ask:"Sicher? Nochmal tippen",
-empty:"Keine Bücher gefunden.",fx_title:"Nun bist du der wahre Dovahkiin",fx_sub:"Du hast alle {n} Bücher von Skyrim gefunden",
-cat_done:"Kategorie abgeschlossen",skill_short:"Fertigkeit",skill_books:"Fertigkeitsbücher",
-io_exp:"Fortschritt heruntergeladen: {a} von {b} Büchern.",io_read:"Die Datei konnte nicht gelesen werden.",io_bad:"Ungültige Datei. Verwende eine Datei, die mit „Fortschritt herunterladen“ erstellt wurde.",
-io_conf:"Dein aktueller Fortschritt ({a} Bücher) wird durch den der Datei ({b} Bücher) ersetzt. Fortfahren?",io_ok:"Fortschritt geladen: {a} von {b} Büchern",io_skip:" ({s} nicht erkannt, ignoriert).",
-lang:"Sprache",theme_light:"Zum hellen Modus wechseln",theme_dark:"Zum dunklen Modus wechseln",install:"App installieren",account:"Konto",
-ins_title:"App installieren",ins_ios:"Auf iPhone oder iPad: Tippe auf „Teilen“ und wähle „Zum Home-Bildschirm“.",ins_gen:"Öffne das Browsermenü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.",ins_done:"App installiert.",close:"Schließen",
-acc_title:"Dein Konto",prof:"Profil",name:"Name",name_ph:"Dein Name",photo:"Foto ändern",photo_rm:"Foto entfernen",prof_save:"Profil speichern",saved:"Profil gespeichert.",photo_bad:"Dieses Bild kann nicht verwendet werden.",
-login_h:"Speichere deinen Fortschritt in deinem Konto",login_p:"Melde dich an, um deinen Fortschritt in der Cloud zu sichern und auf allen Geräten zu sehen.",google:"Mit Google fortfahren",or:"oder",email:"E-Mail-Adresse",pass:"Passwort",
-signin:"Anmelden",signup:"Konto erstellen",forgot:"Passwort vergessen?",reset_sent:"Wir haben dir eine E-Mail zum Zurücksetzen des Passworts geschickt.",need_email:"Gib deine E-Mail-Adresse ein.",need_pass:"Gib dein Passwort ein.",
-in_as:"Angemeldet als {e}",sync_ok:"Fortschritt in deinem Konto gespeichert",sync_busy:"Synchronisiere…",sync_err:"Synchronisierung fehlgeschlagen. Neuer Versuch folgt.",signout:"Abmelden",out_ok:"Abgemeldet.",
-out_fail:"Dein Fortschritt konnte nicht in der Cloud gespeichert werden. Prüfe deine Verbindung und versuche es erneut.",not_cfg:"Die Anmeldung ist auf dieser Seite noch nicht aktiviert (Firebase-Konfiguration fehlt).",
-e_cred:"E-Mail oder Passwort falsch.",e_exists:"Mit dieser E-Mail-Adresse existiert bereits ein Konto.",e_weak:"Das Passwort muss mindestens 6 Zeichen lang sein.",e_mail:"Ungültige E-Mail-Adresse.",e_net:"Keine Verbindung. Versuche es erneut.",
-e_domain:"Diese Domain ist in Firebase nicht autorisiert.",e_many:"Zu viele Versuche. Warte einen Moment.",e_gen:"Etwas ist schiefgelaufen. Versuche es erneut.",e_off:"Diese Anmeldemethode ist in Firebase nicht aktiviert."
-},
-it:{
-doc_title:"Libri di Skyrim – Checklist",title:"Libri di Skyrim",leaf:"Libri<br>di Skyrim",ihint:"Tocca per aprire il libro",iopen:"Apri il libro",
-sub1:"Checklist dei libri di Skyrim: segna quelli che hai già e segui i tuoi progressi.",
-sub2:"Viene salvata nel tuo browser (o nel tuo account, se accedi) e puoi scaricarla per portarla su un altro dispositivo.",
-nota:"Alcune traduzioni non sono ufficiali. I titoli dei libri sono mostrati in spagnolo.",
-total:"Totale",have:"Ce l'ho",left:"Mancano",search:"Cerca un libro…",search_aria:"Cerca un libro",
-hide_have:"Nascondi quelli che ho",show_all:"Mostra tutti",demo:"Guarda l'animazione finale",exp:"Scarica i progressi",imp:"Carica i progressi",reset:"Azzera i progressi",reset_ask:"Sicuro? Tocca di nuovo",
-empty:"Nessun libro da mostrare.",fx_title:"Ora sei il vero Dovahkiin",fx_sub:"Hai trovato tutti i {n} libri di Skyrim",
-cat_done:"Categoria completata",skill_short:"Abilità",skill_books:"Libri di abilità",
-io_exp:"Progressi scaricati: {a} libri su {b}.",io_read:"Impossibile leggere il file.",io_bad:"File non valido. Usa un file scaricato con «Scarica i progressi».",
-io_conf:"I tuoi progressi attuali ({a} libri) verranno sostituiti da quelli del file ({b} libri). Continuare?",io_ok:"Progressi caricati: {a} libri su {b}",io_skip:" ({s} non riconosciuti, ignorati).",
-lang:"Lingua",theme_light:"Passa alla modalità chiara",theme_dark:"Passa alla modalità scura",install:"Installa l'app",account:"Account",
-ins_title:"Installa l'app",ins_ios:"Su iPhone o iPad: tocca il pulsante Condividi e scegli «Aggiungi a Home».",ins_gen:"Apri il menu del browser e scegli «Installa app» o «Aggiungi a schermata Home».",ins_done:"App installata.",close:"Chiudi",
-acc_title:"Il tuo account",prof:"Profilo",name:"Nome",name_ph:"Il tuo nome",photo:"Cambia foto",photo_rm:"Rimuovi foto",prof_save:"Salva profilo",saved:"Profilo salvato.",photo_bad:"Impossibile usare questa immagine.",
-login_h:"Salva i tuoi progressi nel tuo account",login_p:"Accedi per salvare i progressi nel cloud e ritrovarli su tutti i tuoi dispositivi.",google:"Continua con Google",or:"oppure",email:"Indirizzo e-mail",pass:"Password",
-signin:"Accedi",signup:"Crea account",forgot:"Hai dimenticato la password?",reset_sent:"Ti abbiamo inviato un'e-mail per reimpostare la password.",need_email:"Inserisci il tuo indirizzo e-mail.",need_pass:"Inserisci la tua password.",
-in_as:"Accesso eseguito come {e}",sync_ok:"Progressi salvati nel tuo account",sync_busy:"Sincronizzazione…",sync_err:"Sincronizzazione non riuscita. Nuovo tentativo in arrivo.",signout:"Esci",out_ok:"Sessione chiusa.",
-out_fail:"Impossibile salvare i progressi nel cloud. Controlla la connessione e riprova.",not_cfg:"L'accesso non è ancora attivo su questa pagina (manca la configurazione di Firebase).",
-e_cred:"E-mail o password non corretta.",e_exists:"Esiste già un account con questa e-mail.",e_weak:"La password deve contenere almeno 6 caratteri.",e_mail:"Indirizzo e-mail non valido.",e_net:"Nessuna connessione. Riprova.",
-e_domain:"Questo dominio non è autorizzato in Firebase.",e_many:"Troppi tentativi. Attendi un momento.",e_gen:"Qualcosa è andato storto. Riprova.",e_off:"Questo metodo di accesso non è attivo in Firebase."
-},
-pt:{
-doc_title:"Livros de Skyrim – Checklist",title:"Livros de Skyrim",leaf:"Livros<br>de Skyrim",ihint:"Toque para abrir o livro",iopen:"Abrir o livro",
-sub1:"Checklist dos livros de Skyrim: marque os que você já tem e acompanhe seu progresso.",
-sub2:"Fica salvo no seu navegador (ou na sua conta, se você entrar) e dá para baixá-lo e levá-lo para outro dispositivo.",
-nota:"Algumas traduções não são oficiais. Os títulos dos livros são exibidos em espanhol.",
-total:"Total",have:"Eu tenho",left:"Faltam",search:"Buscar livro…",search_aria:"Buscar livro",
-hide_have:"Ocultar os que eu tenho",show_all:"Mostrar todos",demo:"Ver animação final",exp:"Baixar progresso",imp:"Carregar progresso",reset:"Reiniciar progresso",reset_ask:"Tem certeza? Toque de novo",
-empty:"Nenhum livro para mostrar.",fx_title:"Agora você é o verdadeiro Dovahkiin",fx_sub:"Você encontrou os {n} livros de Skyrim",
-cat_done:"Categoria concluída",skill_short:"Habilidade",skill_books:"Livros de habilidade",
-io_exp:"Progresso baixado: {a} de {b} livros.",io_read:"Não foi possível ler o arquivo.",io_bad:"Arquivo inválido. Use um arquivo baixado com «Baixar progresso».",
-io_conf:"Seu progresso atual ({a} livros) será substituído pelo do arquivo ({b} livros). Continuar?",io_ok:"Progresso carregado: {a} de {b} livros",io_skip:" ({s} não reconhecidos, ignorados).",
-lang:"Idioma",theme_light:"Mudar para o modo claro",theme_dark:"Mudar para o modo escuro",install:"Instalar aplicativo",account:"Conta",
-ins_title:"Instalar o aplicativo",ins_ios:"No iPhone ou iPad: toque no botão Compartilhar e escolha «Adicionar à Tela de Início».",ins_gen:"Abra o menu do navegador e escolha «Instalar aplicativo» ou «Adicionar à tela inicial».",ins_done:"Aplicativo instalado.",close:"Fechar",
-acc_title:"Sua conta",prof:"Perfil",name:"Nome",name_ph:"Seu nome",photo:"Alterar foto",photo_rm:"Remover foto",prof_save:"Salvar perfil",saved:"Perfil salvo.",photo_bad:"Não foi possível usar essa imagem.",
-login_h:"Salve seu progresso na sua conta",login_p:"Entre para salvar seu progresso na nuvem e vê-lo em todos os seus dispositivos.",google:"Continuar com o Google",or:"ou",email:"E-mail",pass:"Senha",
-signin:"Entrar",signup:"Criar conta",forgot:"Esqueceu a senha?",reset_sent:"Enviamos um e-mail para você redefinir a senha.",need_email:"Digite seu e-mail.",need_pass:"Digite sua senha.",
-in_as:"Conectado como {e}",sync_ok:"Progresso salvo na sua conta",sync_busy:"Sincronizando…",sync_err:"Não foi possível sincronizar. Vamos tentar de novo.",signout:"Sair",out_ok:"Você saiu da conta.",
-out_fail:"Não foi possível salvar seu progresso na nuvem. Verifique sua conexão e tente novamente.",not_cfg:"O login ainda não está ativado nesta página (falta a configuração do Firebase).",
-e_cred:"E-mail ou senha incorretos.",e_exists:"Já existe uma conta com esse e-mail.",e_weak:"A senha deve ter pelo menos 6 caracteres.",e_mail:"E-mail inválido.",e_net:"Sem conexão. Tente novamente.",
-e_domain:"Este domínio não está autorizado no Firebase.",e_many:"Muitas tentativas. Aguarde um momento.",e_gen:"Algo deu errado. Tente novamente.",e_off:"Esse método de login não está ativado no Firebase."
-}};
+}
+};
 /* nombres de las secciones (la clave interna sigue siendo el nombre en español) */
 var SKILL_ES=["Abrir cerraduras","A dos manos","Alquimia","Alteración","Armadura ligera","Armadura pesada","Arquería","A una mano","Bloquear","Conjuración","Destrucción","Discreción","Elocuencia","Encantamiento","Herrería","Ilusión","Restauración","Robo"];
 var SKILLS={
 en:["Lockpicking","Two-Handed","Alchemy","Alteration","Light Armor","Heavy Armor","Archery","One-Handed","Block","Conjuration","Destruction","Sneak","Speech","Enchanting","Smithing","Illusion","Restoration","Pickpocket"],
-fr:["Crochetage","Deux mains","Alchimie","Altération","Armure légère","Armure lourde","Archerie","Une main","Blocage","Conjuration","Destruction","Furtivité","Éloquence","Enchantement","Forge","Illusion","Restauration","Vol à la tire"],
-de:["Schlösser knacken","Zweihändig","Alchemie","Veränderung","Leichte Rüstung","Schwere Rüstung","Bogenschießen","Einhändig","Blocken","Beschwörung","Zerstörung","Schleichen","Redekunst","Verzauberung","Schmiedekunst","Illusion","Wiederherstellung","Taschendiebstahl"],
-it:["Scasso","Due mani","Alchimia","Alterazione","Armatura leggera","Armatura pesante","Tiro con l'arco","Una mano","Parata","Evocazione","Distruzione","Furtività","Eloquenza","Incantesimo","Forgiatura","Illusione","Recupero","Borseggio"],
-pt:["Arrombamento","Duas mãos","Alquimia","Alteração","Armadura leve","Armadura pesada","Arquearia","Uma mão","Bloqueio","Conjuração","Destruição","Furtividade","Oratória","Encantamento","Ferraria","Ilusão","Restauração","Furto"]
 };
 var SECT={
 en:{"Otros libros (título en español)":"Other books (Spanish title)","Otros libros (traducción no oficial)":"Other books (unofficial translation)","Diarios y notas (título en español)":"Journals and notes (Spanish title)","Diarios y notas (traducción no oficial)":"Journals and notes (unofficial translation)"},
-fr:{"Otros libros (título en español)":"Autres livres (titre en espagnol)","Otros libros (traducción no oficial)":"Autres livres (traduction non officielle)","Diarios y notas (título en español)":"Journaux et notes (titre en espagnol)","Diarios y notas (traducción no oficial)":"Journaux et notes (traduction non officielle)"},
-de:{"Otros libros (título en español)":"Weitere Bücher (spanischer Titel)","Otros libros (traducción no oficial)":"Weitere Bücher (inoffizielle Übersetzung)","Diarios y notas (título en español)":"Tagebücher und Notizen (spanischer Titel)","Diarios y notas (traducción no oficial)":"Tagebücher und Notizen (inoffizielle Übersetzung)"},
-it:{"Otros libros (título en español)":"Altri libri (titolo in spagnolo)","Otros libros (traducción no oficial)":"Altri libri (traduzione non ufficiale)","Diarios y notas (título en español)":"Diari e note (titolo in spagnolo)","Diarios y notas (traducción no oficial)":"Diari e note (traduzione non ufficiale)"},
-pt:{"Otros libros (título en español)":"Outros livros (título em espanhol)","Otros libros (traducción no oficial)":"Outros livros (tradução não oficial)","Diarios y notas (título en español)":"Diários e notas (título em espanhol)","Diarios y notas (traducción no oficial)":"Diários e notas (tradução não oficial)"}
 };
 function detectLang(){
   var s=null;try{s=localStorage.getItem("skyrim-lang")}catch(e){}
@@ -685,6 +608,43 @@ const DATA={
 "Diarios y notas (traducción no oficial)":"Advertencia contra el ébano|Diario del aventurero|Diario del alquimista (2)|Diario del líder bandido|Diario del bandido (1)|Diario del bandido (2)|Diario del Carnicero nº 1|Diario del Carnicero nº 2|Diario del Carnicero|Diario del cocinero|Decreto del monumento|Manifiesto de la expedición|Diario de Eydis|Diario descolorido|Diario del pescador (1)|Diario del pescador (2)|Diario de Gratian|Diario de Hrodulf|Diario de un cazador (2)|Diario de Ildari|Diario de Ildari, vol. I|Diario de Ildari, vol. II|Diario de Ildari, vol. III|Último rey de los ayleid|Misiva imperial|Diario (Kornalus)|Diario (hombre moribundo)|Diario (excursión de natación)|Diario de Ralis Sedarys, volumen 19|Diario de Ralis Sedarys, volumen 20|Diario de Ralis Sedarys, volumen 21|Diario de Ralis Sedarys, volumen 22|Diario de Ralis Sedarys, volumen 23|Registro de Kyr|Poema de amor|Texto de maestría de ilusión (1)|Texto de maestría de ilusión (2)|Texto de maestría de ilusión (3)|Texto de maestría de ilusión (4)|Diario de un comerciante|Diario de Merilar|Informe del incidente del Muladar|Diario de minero|Diario de Nepos|Antiguo tomo|Poder de los elementos|Notas de Raleth Eldri sobre Kagrumez|Ritual del Águila Roja|Registro de investigación|Diario de viaje arruinado|Diario de Saden|Diario de Servos|Diario del contrabandista|Notas del experimento con arañas|Diario de Sulla|Bitácora de Suvaris Atheron|Diario raído (1)|Diario raído (2)|Dossier thalmor: Delphine|Dossier thalmor: Esbern|Dossier thalmor: Ulfric Capa de la Tormenta|Diario de Ulyn|Gusto poco común - firmado"
 };
 const KEY="skyrim-books-v1";
+let shelf=false;try{shelf=localStorage.getItem("skyrim-view")==="shelf"}catch(e){}
+function viewTip(){const b=$("view"),t=tr(shelf?"view_list":"view_shelf");b.dataset.tip=t;b.setAttribute("aria-label",t);b.classList.toggle("on",shelf)}
+function tipShow(t,el){const x=$("bktip"),r=el.getBoundingClientRect();x.textContent=t;x.style.display="block";const w=x.offsetWidth/2+6;x.style.left=Math.min(Math.max(r.left+r.width/2,w),innerWidth-w)+"px";let y=r.bottom+6;if(y+x.offsetHeight>innerHeight-4)y=Math.max(4,r.top-x.offsetHeight-14);x.style.top=y+"px"}
+function tipHide(){$("bktip").style.display="none"}
+function mkShelf(name,books,vis,c){
+  const wrap=document.createElement("div");wrap.className="shelf";
+  const avail=$("list").clientWidth-48,items=vis.map(b=>{
+    let hv=0;for(let j=0;j<b.length;j++)hv=(hv*31+b.charCodeAt(j))>>>0;
+    const n=bookName(b);
+    return{b,n,hv,w:28+hv%7,h:Math.round(Math.min(280,Math.max(90,n.length*6.1+34))+(hv>>4)%14)}});
+  let row=null,used=0;
+  for(const it of items){
+    if(!row||used+it.w>avail){row=document.createElement("div");row.className="srow";wrap.append(row);used=0}
+    used+=it.w+3;
+    const b=it.b,n=it.n,k=document.createElement("button");
+    k.type="button";k.className="bk"+(have.has(b)?" got":"");
+    k.style.cssText="--w:"+it.w+"px;--h:"+it.h+"px;--c:hsl("+(it.hv%360)+" 42% "+(26+(it.hv>>5)%12)+"%)";
+    const sp=document.createElement("span");sp.textContent=n;k.append(sp);
+    k.setAttribute("aria-label",n);k.setAttribute("aria-pressed",have.has(b));
+    const show=()=>tipShow((have.has(b)?"✓ ":"")+n,k);
+    k.onmouseenter=show;k.onfocus=show;k.onmouseleave=tipHide;k.onblur=tipHide;
+    k.onclick=()=>{
+      const on=!have.has(b);on?have.add(b):have.delete(b);
+      k.classList.toggle("got",on);k.setAttribute("aria-pressed",on);show();
+      save();counts();
+      if(on)shoot();
+      if(on&&all.every(x=>have.has(x)))celebrate();else if(on&&books.every(x=>have.has(x)))miniCelebrate(name);
+      c.textContent=books.filter(x=>have.has(x)).length+" / "+books.length;
+      if(hideDone){tipHide();render()}
+    };
+    row.append(k)}
+  return wrap}
+
+/* Títulos traducidos. La clave (español) es el identificador interno; sin traducción se muestra en español. */
+const TITLES={en:{"Avances en abrir cerraduras":"Advances in Lockpicking","Diseño apropiado de cerraduras":"Proper Lock Design","Exceso de ladrones":"Surfeit of Thieves","La habitación cerrada":"The Locked Room","La Reina Loba, vol. 1":"The Wolf Queen, v1","Batalla de Sancre Tor":"Battle of Sancre Tor","El cántico de Hrormir":"Song of Hrormir","La legendaria Sancre Tor":"The Legendary Sancre Tor","Palabras y filosofía":"Words and Philosophy","Canción de los alquimistas":"Song of the Alchemists","Guía del herbolario de Skyrim":"Herbalist's Guide to Skyrim","Juego en la cena":"A Game at Dinner","Mannimarco, rey gusano":"Mannimarco, King of Worms","De la realidad y otras falsedades":"Reality & Other Falsehoods","El Lorkhan lunar":"The Lunar Lorkhan","Hija Niben":"Daughter of Niben","Respirar agua":"Breathing Water","El defensor de la retaguardia":"The Rear Guard","Hielo y quitina":"Ice and Chitin","Los refugiados":"The Refugees","Rislav el Recto":"Rislav the Righteous","Último baile de Jornibret":"Jornibret's Last Dance","2920, Mitad del año, vol. 6":"2920, Mid Year, v6","Cuento de Hallgerd":"Hallgerd's Tale","Los caballeros de los Nueve":"Knights of the Nine","Orsinium y los orcos":"Orsinium and the Orcs","Cinta dorada al mérito":"The Gold Ribbon of Merit","La flecha negra, vol. 2":"The Black Arrow, v2","La lección de puntería":"The Marksmanship Lesson","Padre del Niben":"Father of the Niben","Vernacco y Bourlor":"Vernaccus and Bourlor","2920, Estrella del Alba, vol. 1":"2920, Morning Star, v1","Fuego y Oscuridad":"Fire and Darkness","La importancia del lugar":"The Importance of Where","La noche cae sobre Centinela":"Night Falls on Sentinel","Utilización de la maza":"Mace Etiquette","Batalla de la Montaña Roja":"Battle of Red Mountain","Danza en el fuego, vol. 2":"The Dance in Fire, v2","El espejo":"The Mirror","Golpe mortal de Abernanit":"Death Blow of Abernanit","2920, Fuego hogar, vol. 9":"2920, Hearth Fire, v9","2920, La helada, vol. 10":"2920, Frostfall, v10","Las puertas de Oblivion":"The Doors of Oblivion","Puentes liminares":"Liminal Bridges","Arte de magia guerrera":"The Art of War Magic","Los horrores del castillo Xyr":"The Horrors of Castle Xyr","Misterio de Talara, vol. 2":"Mystery of Talara, v2","Misterio de Talara, vol. 3":"Mystery of Talara, v3","Misterio de Talara, vol. 4":"Mystery of Talara, v4","Respuesta al discurso de Bero":"Response to Bero's Speech","Traición hipotética":"Hypothetical Treachery","2920, Última semilla, vol. 8":"2920, Last Seed, v8","Leyenda de la casa Krately":"Legend of Krately House","Testigo sagrado":"The Sacred Witness","Tres ladrones":"Three Thieves","2920, Segunda semilla, vol. 5":"2920, Second Seed, v5","Biografía de la Reina Loba":"Biography of the Wolf Queen","Danza en el fuego, vol. 6":"The Dance in Fire, v6","Danza en el fuego, vol. 7":"The Dance in Fire, v7","Catálogo de encantamientos para armaduras":"Catalogue of Armor Enchantments","Catálogo de encantamientos para armas":"Catalogue of Weapon Enchantments","Secretos gemelos":"Twin Secrets","Una tragedia de negro":"A Tragedy in Black","El desafío del armero":"The Armorer's Challenge","2920, Amanecer, vol. 2":"2920, Sun's Dawn, v2","Antes de la edad del hombre":"Before the Ages of Man","Incidente en Necrom":"Incident in Necrom","2920, Mano de lluvia, vol. 4":"2920, Rain's Hand, v4","El éxodo":"The Exodus","Filogenia racial":"Racial Phylogeny","Aevar Cantor de Piedras":"Aevar Stone-Singer","Mendigo":"Beggar","Ladrón":"Thief","Sombras arrebatadas":"Purloined Shadows"}};
+function bookName(b){return(TITLES[LANG]&&TITLES[LANG][b])||b}
+
 const sections=Object.entries(DATA).map(([n,s])=>[n,s.split("|")]);
 const all=sections.flatMap(s=>s[1]);
 let have=new Set();
@@ -698,21 +658,22 @@ function counts(){
   $("fill").style.width=(sel/all.length*100)+"%";
 }
 function render(){
-  const q=$("q").value.trim().toLowerCase(),box=$("list");
+  viewTip();tipHide();const q=$("q").value.trim().toLowerCase(),box=$("list");
   box.textContent="";let shown=0;
   for(const [name,books] of sections){
-    const vis=books.filter(b=>b.toLowerCase().includes(q)&&!(hideDone&&have.has(b)));
+    const vis=books.filter(b=>(b.toLowerCase().includes(q)||bookName(b).toLowerCase().includes(q))&&!(hideDone&&have.has(b)));
     if(!vis.length)continue;shown+=vis.length;
     const h=document.createElement("h2");
     const t=document.createElement("span");t.textContent=secName(name);
     const c=document.createElement("small");c.textContent=books.filter(b=>have.has(b)).length+" / "+books.length;
     h.append(t,c);
+    if(shelf){box.append(h,mkShelf(name,books,vis,c));continue}
     const ul=document.createElement("ul");
     for(const b of vis){
       const li=document.createElement("li");li.className=have.has(b)?"done":"";
       const lb=document.createElement("label");
       const cb=document.createElement("input");cb.type="checkbox";cb.checked=have.has(b);
-      const sp=document.createElement("span");sp.textContent=b;
+      const sp=document.createElement("span");sp.textContent=bookName(b);
       cb.onchange=()=>{cb.checked?have.add(b):have.delete(b);li.className=cb.checked?"done":"";save();counts();if(cb.checked)shoot();if(cb.checked&&all.every(x=>have.has(x)))celebrate();else if(cb.checked&&books.every(x=>have.has(x)))miniCelebrate(name);
         c.textContent=books.filter(x=>have.has(x)).length+" / "+books.length;
         if(hideDone)render()};
@@ -723,6 +684,8 @@ function render(){
   if(!shown){const e=document.createElement("div");e.className="empty";e.textContent=tr("empty");box.append(e)}
 }
 $("q").oninput=render;
+$("view").onclick=()=>{shelf=!shelf;try{localStorage.setItem("skyrim-view",shelf?"shelf":"list")}catch(e){}render()};
+addEventListener("resize",()=>{if(!shelf)return;clearTimeout(window.__rz);window.__rz=setTimeout(render,150)});
 function setR(t,ask){const b=$("reset");b.dataset.tip=t;b.setAttribute("aria-label",t);b.classList.toggle("ask",!!ask)}
 $("hide").onclick=()=>{hideDone=!hideDone;{const t=tr(hideDone?"show_all":"hide_have");$("hide").dataset.tip=t;$("hide").setAttribute("aria-label",t)}$("hide").classList.toggle("on",hideDone);render()};
 $("reset").onclick=()=>{
@@ -1009,7 +972,9 @@ try{bk.focus({preventScroll:true})}catch(e){}
    ===================================================================== */
 (function(){
 "use strict";
-var FIREBASE_CONFIG=null;
+var FIREBASE_CONFIG={apiKey:"AIzaSyDVPBkMxqEwpLvRspIusFPy23aRgQPERQE",authDomain:"skyrim-library.firebaseapp.com",projectId:"skyrim-library",storageBucket:"skyrim-library.firebasestorage.app",messagingSenderId:"222372634240",appId:"1:222372634240:web:4c94d26ee9a0f0db771065"};
+/* Mientras apiKey o appId sigan con el texto de ejemplo, el inicio de sesión se considera desactivado */
+if(/^TU_/.test(FIREBASE_CONFIG.apiKey)||/^TU_/.test(FIREBASE_CONFIG.appId))FIREBASE_CONFIG=null;
 
 var D=document,root=D.documentElement;
 var USER_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
