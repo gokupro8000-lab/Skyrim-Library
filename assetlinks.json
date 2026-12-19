@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "Skyrim.Library",
+        "sha256_cert_fingerprints": ["81:30:BE:47:DA:54:AF:37:3E:E8:A5:B7:AC:47:02:23:13:4F:4B:74:DB:0B:68:11:5E:FB:34:6E:1B:87:EF:92"]
+      }
+    }]
