@@ -386,6 +386,20 @@ body.lock #topbar{--card:rgba(12,22,46,.8);--text:#e8f1ff;--line:rgba(150,190,25
 .bk.got::before{background:#7be3c4}
 #bktip{position:fixed;z-index:70;display:none;pointer-events:none;max-width:80vw;padding:6px 11px;border-radius:7px;transform:translateX(-50%);font:500 .85rem/1.25 Georgia,serif;color:#dff2ff;background:rgba(5,14,34,.96);border:1px solid rgba(111,214,255,.5);box-shadow:0 4px 14px rgba(0,0,0,.5)}
 
+/* === Vista estantería de objetos (siluetas) === */
+.ob{flex:none;width:76px;height:76px;padding:8px;border:0;border-radius:8px;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;cursor:pointer;color:#5f7aa3;opacity:.7;transition:transform .15s,color .2s,opacity .2s,filter .2s}
+.ob svg{display:block;width:100%;height:100%;fill:currentColor;pointer-events:none}
+.ob:hover,.ob:focus-visible{transform:translateY(-6px);color:#bfe6ff;opacity:1;outline:none;box-shadow:none;border-color:transparent}
+.ob.got{color:#7be3c4;opacity:1;filter:drop-shadow(0 0 7px rgba(123,227,196,.6))}
+.ob.got:hover,.ob.got:focus-visible{color:#a8f5da}
+.ob.pop{animation:obpop .7s ease-out}
+@keyframes obpop{0%{transform:scale(1)}35%{transform:scale(1.22) translateY(-6px);filter:drop-shadow(0 0 16px rgba(123,227,196,.95))}100%{transform:scale(1)}}
+:root[data-theme="light"] .ob{color:#8399b8}
+:root[data-theme="light"] .ob:hover,:root[data-theme="light"] .ob:focus-visible{color:#2f6ea8}
+:root[data-theme="light"] .ob.got{color:#1f8f5f;filter:drop-shadow(0 0 5px rgba(31,143,95,.45))}
+@media (prefers-reduced-motion:reduce){.ob.pop{animation:none}}
+@media (max-width:600px){.ob{width:62px;height:62px;padding:6px}}
+
 /* ===== v3: acabado cinematográfico y ornamentos nórdicos ===== */
 :root{--orn:#9fd8ff;--glow:111,214,255;--knot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M46 2l10 10-10 10-10-10z'/%3E%3Cpath d='M24 7.5l4.5 4.5-4.5 4.5-4.5-4.5zM68 7.5l4.5 4.5-4.5 4.5-4.5-4.5z'/%3E%3Cpath d='M28.5 12H36M56 12h7.5'/%3E%3C/g%3E%3Cpath d='M46 7l5 5-5 5-5-5z' fill='%23000'/%3E%3C/svg%3E");--knot2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 11'%3E%3Cpath d='M5.5.8l4.7 4.7-4.7 4.7L.8 5.5z' fill='%23000'/%3E%3Cpath d='M14 5.5h16' stroke='%23000' stroke-width='1'/%3E%3Cpath d='M34 3.2l2.3 2.3L34 7.8l-2.3-2.3z' fill='%23000'/%3E%3C/svg%3E")}
 :root[data-theme="light"]{--orn:#3f86c4;--glow:60,140,210}
@@ -894,10 +908,13 @@ const GROUP_OF={"Artefactos daédricos":"daedric","Armas únicas":"weapons","Arm
 const GROUPS=["books","daedric","weapons","armor","jewelry","collect"];
 const SUBS={books:["skill","other","journals"]};
 const ALLG=GROUPS.concat(SUBS.books);
-const inG=(n,g)=>g==="books"?BOOKG.includes(grp(n)):grp(n)===g;
+const inG=(n,g)=>g==="books"?BOOKG.includes(grp(n)):(GROUPS.includes(g)||BOOKG.includes(g))?grp(n)===g:n===g;
 const BOOKG=["skill","other","journals"];
-const grp=n=>GROUP_OF[n]||(n.indexOf("Libros de habilidad")===0?"skill":n.indexOf("Diarios")===0?"journals":"other");
-let booksOpen=false;let curGroup="books";try{const g=localStorage.getItem("skyrim-group");if(ALLG.includes(g))curGroup=g}catch(e){}
+const grp=n=>GROUP_OF[n]||GROUP_OF[n.split(" · ")[0]]||(n.indexOf("Libros de habilidad")===0?"skill":n.indexOf("Diarios")===0?"journals":"other");
+const subsOf=g=>{if(SUBS[g])return SUBS[g];const l=sections.filter(x=>grp(x[0])===g).map(x=>x[0]);return l.length>1?l:[]};
+let openG="";let curGroup="books";
+function subLabel(g){if(BOOKG.includes(g))return tr("g_"+g);const f=secName(g),i=f.indexOf(" · ");return i>0?f.slice(i+3):f}
+function curLabel(){const g=curGroup;if(GROUPS.includes(g))return tr("g_"+g);return(BOOKG.includes(g)?tr("g_books"):tr("g_"+grp(g)))+" · "+subLabel(g)}
 function swapAnim(){for(const id of["list","curlist"]){const e=$(id);if(!e)continue;e.classList.remove("swap");void e.offsetWidth;e.classList.add("swap")}}
 const groupBooks=g=>sections.filter(x=>inG(x[0],g)).flatMap(x=>x[1]);
 function setDrawer(o){const d=$("drawer");if(!d)return;d.classList.toggle("open",o);$("dscrim").classList.toggle("open",o);$("btnMenu").setAttribute("aria-expanded",o)}
@@ -905,24 +922,109 @@ function buildChips(){
   const box=$("gl");if(!box)return;box.textContent="";
   const mk=(g,sub)=>{
     const bs=groupBooks(g),got=bs.filter(b=>have.has(b)).length;
+    const subs=sub?[]:subsOf(g),open=openG===g;
     const b=document.createElement("button");b.type="button";b.className="gi"+(sub?" sub":"")+(g===curGroup?" on":"");
-    const t=document.createElement("span");t.textContent=(SUBS[g]?(booksOpen?"▾ ":"▸ "):"")+tr("g_"+g);
+    const t=document.createElement("span");t.textContent=(subs.length?(open?"▾ ":"▸ "):"")+(sub?subLabel(g):tr("g_"+g));
     const n=document.createElement("small");n.textContent=got+" / "+bs.length;
     const bar=document.createElement("i");bar.style.setProperty("--p",(bs.length?got/bs.length*100:0)+"%");
     b.append(t,n,bar);
     b.onclick=()=>{
       const prev=curGroup;curGroup=g;try{localStorage.setItem("skyrim-group",g)}catch(e){}
-      if(SUBS[g]){booksOpen=!booksOpen;render();if(prev!==g)swapAnim();return}
-      if(!sub)booksOpen=false;
+      if(subs.length){openG=open?"":g;render();if(prev!==g)swapAnim();return}
+      if(!sub)openG="";
       setDrawer(false);render();if(prev!==g){swapAnim();scrollTo(0,0)}};
     box.append(b);
   };
-  for(const g of GROUPS){mk(g,false);if(SUBS[g]&&booksOpen)for(const c of SUBS[g])mk(c,true)}
-  const cl=$("curlist");if(cl)cl.textContent=BOOKG.includes(curGroup)?tr("g_books")+" · "+tr("g_"+curGroup):tr("g_"+curGroup);
+  for(const g of GROUPS){mk(g,false);if(openG===g)for(const c of subsOf(g))mk(c,true)}
+  const cl=$("curlist");if(cl)cl.textContent=curLabel();
 }
+
+/* ===== Siluetas de objetos (vista estantería de las categorías que no son libros) ===== */
+const SIL={
+sword:'<path d="M32 3l4 6v30h-8V9z"/><rect x="19" y="39" width="26" height="4" rx="1.5"/><rect x="29.5" y="43" width="5" height="12"/><circle cx="32" cy="58" r="3.2"/>',
+dagger:'<path d="M32 12l3.6 5v20h-7.2V17z"/><rect x="22" y="37" width="20" height="4" rx="1.5"/><rect x="29.6" y="41" width="4.8" height="11"/><circle cx="32" cy="55" r="3"/>',
+axe:'<rect x="30" y="6" width="4" height="52" rx="1.5"/><path d="M30 9C13 6 6 19 9 32c9-1 16-4 21-9z"/><path d="M34 12c6 1 10 4 13 9-3 3-8 5-13 5z"/>',
+hammer:'<rect x="30.2" y="16" width="3.6" height="42" rx="1.5"/><rect x="14" y="6" width="36" height="15" rx="2.5"/>',
+mace:'<circle cx="32" cy="16" r="9"/><path d="M32 2l3.5 6h-7zM14 16l6-3.5v7zM50 16l-6-3.5v7zM20 5l6 2-3 5zM44 5l-6 2 3 5z"/><rect x="30" y="24" width="4" height="32" rx="1.5"/><circle cx="32" cy="58" r="3"/>',
+bow:'<path d="M20 5C50 20 50 44 20 59" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M20 5V59" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 32H44" fill="none" stroke="currentColor" stroke-width="2"/><path d="M44 32l-6-4v8z"/>',
+arrow:'<rect x="30.5" y="10" width="3" height="42" rx="1"/><path d="M32 2l6 13H26z"/><path d="M30.5 48l-7 10h7zM33.5 48l7 10h-7z"/>',
+staff:'<rect x="30" y="16" width="4" height="44" rx="1.5"/><circle cx="32" cy="11" r="6"/><path d="M21 16C19 2 45 2 43 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+shield:'<path d="M32 4l22 8v18c0 14-10 24-22 30C20 54 10 44 10 30V12z"/>',
+helmet:'<path d="M12 36C12 17 22 6 32 6s20 11 20 30v16H40V40H24v12H12z"/>',
+cuirass:'<path d="M22 8l6-2c1 5 7 5 8 0l6 2 14 8-5 12-7-4v32H20V24l-7 4-5-12z"/>',
+robe:'<path d="M24 6l4-2c1 5 7 5 8 0l4 2 12 14-6 8-4-4 4 38H18l4-38-4 4-6-8z"/>',
+boots:'<path d="M20 6h18v28c0 4 4 6 12 8 8 2 8 14 2 16H20z"/>',
+gauntlets:'<path d="M18 58V36l-4-10 5-3 3 6V10h5v14V8h5v16V10h5v16V16h5v20l4-4 4 4-12 18v6z"/>',
+ring:'<circle cx="32" cy="40" r="14" fill="none" stroke="currentColor" stroke-width="5.5"/><path d="M32 4l9 11-9 9-9-9z"/>',
+amulet:'<path d="M14 4C14 28 24 34 32 34s18-6 18-30" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M32 34l11 13-11 15-11-15z"/>',
+crown:'<path d="M8 44l2-24 12 12 10-18 10 18 12-12 2 24z"/><rect x="8" y="46" width="48" height="7" rx="2"/>',
+claw:'<path d="M10 54C10 30 20 14 28 8c-2 16-2 32 2 46zM26 54c0-20 10-36 20-42-4 16-4 30 0 42zM42 54c2-14 8-26 16-30-2 14-2 22 0 30z"/><rect x="8" y="54" width="52" height="4" rx="1.5"/>',
+mask:'<path fill-rule="evenodd" d="M12 10C20 6 44 6 52 10c2 20-4 40-20 48C16 50 10 30 12 10zM19 22l9 4-2 6-8-4zM45 22l-9 4 2 6 8-4zM26 42h12v4H26z"/>',
+stone:'<path fill-rule="evenodd" d="M22 58L18 24 26 6l14 4 6 18-4 30zM30.5 22h3v22h-3zM25 30h14v3H25z"/>',
+gem:'<path fill-rule="evenodd" d="M32 3l20 19-20 38L12 22zM32 14l10 8-10 20-10-20z"/>',
+book:'<path fill-rule="evenodd" d="M12 6h40v50H12zM19 12v38h26V12z"/><rect x="12" y="56" width="40" height="3" rx="1"/>',
+key:'<circle cx="32" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="5"/><rect x="30" y="23" width="4" height="34" rx="1"/><rect x="34" y="44" width="10" height="4"/><rect x="34" y="52" width="7" height="4"/>'
+};
+(function(){let h='<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>';
+ for(const k in SIL)h+='<symbol id="s-'+k+'" viewBox="0 0 64 64">'+SIL[k]+'</symbol>';
+ document.body.insertAdjacentHTML("afterbegin",h+'</defs></svg>')})();
+const OBJ_MANUAL={"Estrella de Azura":"gem","La Estrella Negra":"gem","Cota de Ébano":"cuirass","Hacha Arrepentida":"axe","Máscara de Clavicus Vile":"mask","Maza de Molag Bal":"mace","Navaja de Mehrunes":"dagger","Oghma Infinium (artefacto)":"book","Rosa Sanguina":"staff","Piel del Salvador":"shield","Calavera de la Corrupción":"staff","Rompehechizos":"shield","Volendrung":"hammer","Wabbajack (artefacto)":"staff","Llave esqueleto":"key","Keening":"dagger","Espina de sangre":"dagger","Azote de ortigas":"dagger","Pincho":"dagger","Wuuthrad":"axe","El amigo del leñador":"axe","Fin de Firiniel":"bow","Céfiro":"bow","Porra del campeón":"mace","Pico mellado":"axe","El Martillo Largo":"hammer"};
+function objType(n){
+  if(OBJ_MANUAL[n])return OBJ_MANUAL[n];
+  const t=n.toLowerCase();
+  if(t.startsWith("arco"))return"bow";if(t.startsWith("flecha"))return"arrow";
+  if(t.startsWith("bastón"))return"staff";if(t.startsWith("martillo"))return"hammer";
+  if(t.startsWith("hacha"))return"axe";if(t.startsWith("daga"))return"dagger";
+  if(t.startsWith("amuleto"))return"amulet";if(t.startsWith("anillo"))return"ring";if(t.startsWith("corona"))return"crown";
+  if(t.startsWith("garra"))return"claw";if(t.startsWith("máscara"))return"mask";if(t.startsWith("piedra"))return"stone";
+  if(t.startsWith("escudo"))return"shield";if(t.startsWith("yelmo"))return"helmet";
+  if(t.startsWith("botas"))return"boots";if(t.startsWith("guante"))return"gauntlets";
+  if(t.startsWith("túnica"))return"robe";if(t.startsWith("armadura"))return"cuirass";
+  return"sword"}
+function mkObjShelf(name,books,vis,c){
+  const wrap=document.createElement("div");wrap.className="shelf";
+  const W=innerWidth<=600?62:76,avail=$("list").clientWidth-48;
+  let row=null,used=0;
+  for(const b of vis){
+    if(!row||used+W>avail){row=document.createElement("div");row.className="srow";wrap.append(row);used=0}
+    used+=W+3;
+    const n=bookName(b),k=document.createElement("button");
+    k.type="button";k.className="ob"+(have.has(b)?" got":"");
+    k.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#s-'+objType(b)+'"/></svg>';
+    k.setAttribute("aria-label",n);k.setAttribute("aria-pressed",have.has(b));
+    const show=()=>tipShow((have.has(b)?"✓ ":"")+n,k);
+    k.onmouseenter=show;k.onfocus=show;k.onmouseleave=tipHide;k.onblur=tipHide;
+    k.onclick=()=>{
+      const on=!have.has(b);on?have.add(b):have.delete(b);
+      k.classList.toggle("got",on);k.setAttribute("aria-pressed",on);show();
+      save();counts();
+      if(on)shoot();
+      if(on&&all.every(x=>have.has(x)))celebrate();else if(on&&books.every(x=>have.has(x)))miniCelebrate(name);
+      c.textContent=books.filter(x=>have.has(x)).length+" / "+books.length;
+      if(hideDone){tipHide();render()}
+    };
+    row.append(k)}
+  return wrap}
 function bookName(b){return(TITLES[LANG]&&TITLES[LANG][b])||b}
 
-const sections=Object.entries(DATA).map(([n,s])=>[n,s.split("|")]);
+/* Subtipos: cada categoría de objetos se divide en secciones por tipo de objeto */
+const SPLIT={
+"Artefactos daédricos":[["Armas de filo","Bladed weapons",["sword","dagger","axe"]],["Armas contundentes","Blunt weapons",["mace","hammer"]],["Bastones","Staves",["staff"]],["Armadura y escudos","Armor and shields",["cuirass","shield"]],["Máscara y anillos","Mask and rings",["mask","ring"]],["Otros artefactos","Other artifacts",["gem","book","key"]]],
+"Armas únicas":[["Espadas","Swords",["sword"]],["Dagas","Daggers",["dagger"]],["Hachas","Axes",["axe"]],["Martillos y mazas","Hammers and maces",["hammer","mace"]],["Arcos y flechas","Bows and arrows",["bow","arrow"]],["Bastones","Staves",["staff"]]],
+"Armaduras y ropa únicas":[["Armaduras y túnicas","Armor and robes",["cuirass","robe"]],["Botas, guantes y yelmos","Boots, gloves and helmets",["boots","gauntlets","helmet"]],["Escudos","Shields",["shield"]]],
+"Joyas y amuletos":[["Amuletos","Amulets",["amulet"]],["Anillos y coronas","Rings and crowns",["ring","crown"]]]
+};
+const sections=Object.entries(DATA).flatMap(([n,s])=>{
+  const items=s.split("|"),sp=SPLIT[n];
+  if(!sp)return[[n,items]];
+  const out=[],used=new Set();
+  for(const [es,en,types] of sp){
+    const it=items.filter(x=>types.includes(objType(x)));
+    if(!it.length)continue;
+    it.forEach(x=>used.add(x));
+    const key=n+" · "+es;SECT.en[key]=(SECT.en[n]||n)+" · "+en;out.push([key,it])}
+  const rest=items.filter(x=>!used.has(x));if(rest.length)out.push([n,rest]);
+  return out});
 const all=sections.flatMap(s=>s[1]);
 let have=new Set();
 try{const r=localStorage.getItem(KEY);if(r)have=new Set(JSON.parse(r))}catch(e){}
@@ -947,6 +1049,7 @@ function render(){
     const c=document.createElement("small");c.textContent=books.filter(b=>have.has(b)).length+" / "+books.length;
     h.append(t,c);
     if(shelf&&BOOKG.includes(grp(name))){box.append(h,mkShelf(name,books,vis,c));continue}
+    if(shelf){box.append(h,mkObjShelf(name,books,vis,c));continue}
     const ul=document.createElement("ul");
     for(const b of vis){
       const li=document.createElement("li");li.className=have.has(b)?"done":"";
@@ -961,6 +1064,7 @@ function render(){
     box.append(h,ul);
   }
   if(!shown){const e=document.createElement("div");e.className="empty";e.textContent=tr("empty");box.append(e)}
+  counts();
 }
 $("q").oninput=()=>{clearTimeout(window.__qt);window.__qt=setTimeout(render,120)};
 $("view").onclick=()=>{shelf=!shelf;try{localStorage.setItem("skyrim-view",shelf?"shelf":"list")}catch(e){}render()};
@@ -1565,7 +1669,7 @@ counts=function(){var p=ids.map(function(id){return +$(id).textContent||0});_c()
 /* destello al marcar un libro */
 function pop(el,ms){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");setTimeout(function(){el.classList.remove("pop")},ms)}
 L.addEventListener("change",function(e){var li=e.target.closest&&e.target.closest("li");if(li&&e.target.checked)pop(li,1000)});
-L.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".bk");if(b&&b.classList.contains("got"))pop(b,700)});
+L.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".bk,.ob");if(b&&b.classList.contains("got"))pop(b,700)});
 /* la línea de cada sección se dibuja al llegar a ella (una sola vez por sección) */
 var seen={},io=(RM||!("IntersectionObserver" in window))?null:new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove("pre");seen[en.target.firstChild.textContent]=1;io.unobserve(en.target)}})},{threshold:.6,rootMargin:"0px 0px -8% 0px"});
 function scan(){if(!io||D.body.classList.contains("lock"))return;L.querySelectorAll("h2:not(.chk)").forEach(function(h){h.classList.add("chk");if(!seen[h.firstChild.textContent]){h.classList.add("pre");io.observe(h)}})}
